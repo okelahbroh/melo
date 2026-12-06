@@ -11,7 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +53,7 @@ jobs:
           printf 'storeFile=.signing/melo.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$PASS" "$ALIAS" "$PASS" > .signing/melo-release.properties
 
       - name: Build
-        run: ./gradlew --no-daemon :app:assemblePhoneRelease -PmeloAbiSplits -PmeloUpdateRepository= -PmeloStatsEndpoint=
+        run: ./gradlew --no-daemon --stacktrace "-Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" :app:assemblePhoneRelease -PmeloArm64Only -PmeloUpdateRepository= -PmeloStatsEndpoint=
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4

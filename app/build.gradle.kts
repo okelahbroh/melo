@@ -60,6 +60,8 @@ android {
         buildConfigField("String", "SONOSPHERE_API_KEY", "\"${scrobbleKey("SONOSPHERE_API_KEY")}\"")
         buildConfigField("String", "SONOSPHERE_SECRET", "\"${scrobbleKey("SONOSPHERE_SECRET")}\"")
         buildConfigField("boolean", "IS_TV", "false")
+        // -PmeloArm64Only: native code for 64-bit ARM phones only. Much faster to build and smaller.
+        if (project.hasProperty("meloArm64Only")) ndk { abiFilters += "arm64-v8a" }
     }
 
     // One code base, two apps: the phone app and the Android TV app, which installs beside it.
