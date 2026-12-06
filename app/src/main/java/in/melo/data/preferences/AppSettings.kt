@@ -450,12 +450,15 @@ data class AppSettings(
 
 class SettingsStore private constructor(context: Context) {
     private val preferences = context.applicationContext.getSharedPreferences("app_settings", Context.MODE_PRIVATE)
+    // A first run on a modest phone starts on the Solid look: blur and lens effects cost frames
+    // there. It stays one tap away in Settings > Appearance > App style.
+    private val firstRunStyle = if (`in`.melo.utils.DeviceTier.isLowEnd(context)) "solid" else "glass"
     private val mutable = MutableStateFlow(read())
     val settings: StateFlow<AppSettings> = mutable.asStateFlow()
 
     private fun read(): AppSettings = preferences.getString(KEY, null)?.let { saved ->
         try { AppSettings.fromJson(JSONObject(saved)) } catch (_: org.json.JSONException) { null }
-    } ?: AppSettings()
+    } ?: AppSettings(surfaceStyle = firstRunStyle)
 
     fun update(change: (AppSettings) -> AppSettings) {
         mutable.update(change)

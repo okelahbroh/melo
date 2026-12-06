@@ -85,6 +85,19 @@ android {
         }
     }
 
+    // Release builds are shrunk by R8 (unused code and resources removed), which makes the APK
+    // smaller and startup faster. -PmeloNoMinify turns it off if a shrunk build misbehaves.
+    // Obfuscation stays off (see proguard-rules.pro): the saving is small and renaming is what
+    // breaks reflection-heavy libraries.
+    buildTypes {
+        release {
+            val shrink = !project.hasProperty("meloNoMinify")
+            isMinifyEnabled = shrink
+            isShrinkResources = shrink
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -130,6 +143,11 @@ tasks.configureEach {
     if (name.contains("TvDebug") || name.contains("TvRelease")) {
         if (name.contains("GoogleServices")) enabled = false
     }
+}
+
+// A fork has no business uploading R8 mapping files to the upstream Firebase project.
+tasks.configureEach {
+    if (name.startsWith("uploadCrashlyticsMappingFile")) enabled = false
 }
 
 val newPipeExtractorRaw: Configuration by configurations.creating {
