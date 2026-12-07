@@ -4,6 +4,11 @@ name: Lite APK
 # update/stats endpoints left out. Run it from the Actions tab of your fork.
 on:
   workflow_dispatch:
+    inputs:
+      minify:
+        description: "Shrink the code with R8 (smaller APK, but can crash if a keep rule is missing)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -53,7 +58,7 @@ jobs:
           printf 'storeFile=.signing/melo.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$PASS" "$ALIAS" "$PASS" > .signing/melo-release.properties
 
       - name: Build
-        run: ./gradlew --no-daemon --stacktrace "-Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" :app:assemblePhoneRelease -PmeloArm64Only -PmeloUpdateRepository= -PmeloStatsEndpoint=
+        run: ./gradlew --no-daemon --stacktrace "-Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" :app:assemblePhoneRelease -PmeloArm64Only ${{ inputs.minify && '' || '-PmeloNoMinify' }} -PmeloUpdateRepository= -PmeloStatsEndpoint=
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
