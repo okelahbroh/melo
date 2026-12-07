@@ -52,12 +52,14 @@ class MeloApplication : Application(), ImageLoaderFactory {
         .respectCacheHeaders(false)
         // Every cover at its sharpest, whatever size the list it came from asked for.
         .components {
-            add(coil.map.Mapper<String, String> { data, _ -> `in`.melo.data.highestArtwork(data) })
-            add(coil.map.Mapper<android.net.Uri, android.net.Uri> { data, _ ->
-                if (data.scheme == "http" || data.scheme == "https") {
-                    android.net.Uri.parse(`in`.melo.data.highestArtwork(data.toString()))
-                } else data
-            })
+            if (!`in`.melo.ui.glass.LITE_MODE) {
+                add(coil.map.Mapper<String, String> { data, _ -> `in`.melo.data.highestArtwork(data) })
+                add(coil.map.Mapper<android.net.Uri, android.net.Uri> { data, _ ->
+                    if (data.scheme == "http" || data.scheme == "https") {
+                        android.net.Uri.parse(`in`.melo.data.highestArtwork(data.toString()))
+                    } else data
+                })
+            }
         }
         // Without network a cover comes from disk or not at all, at once rather than after a timeout.
         .okHttpClient {

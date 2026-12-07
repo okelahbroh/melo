@@ -582,7 +582,7 @@ private fun FocusedLyricRow(
                 this.alpha = alpha
                 transformOrigin = TransformOrigin(pivotX, 0.5f)
             }
-            .then(if (blurPx > 0.05f) Modifier.blur(blurPx.dp, BlurredEdgeTreatment.Unbounded) else Modifier)
+            .then(if (!`in`.melo.ui.glass.LITE_MODE && blurPx > 0.05f) Modifier.blur(blurPx.dp, BlurredEdgeTreatment.Unbounded) else Modifier)
             .clip(RoundedCornerShape(MeloLayout.CornerControl))
             .then(if (pickFill > 0f) Modifier.background(ink.copy(alpha = 0.14f * pickFill)) else Modifier)
             .combinedClickable(
@@ -688,7 +688,7 @@ private fun SweptText(
             onTextLayout = { layout = it },
             modifier = Modifier.fillMaxWidth().then(riseAgainst(roomed)),
         )
-        if (glowAlpha > 0.01f && !lit) {
+        if (!`in`.melo.ui.glass.LITE_MODE && glowAlpha > 0.01f && !lit) {
             // A soft light under the sung part of the focused line, whether it is timed by the
             // word or only by the line; held notes add their own brighter glow on top.
             Text(

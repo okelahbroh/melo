@@ -134,7 +134,7 @@ internal fun PlayerMeshBackdrop(
             .clipToBounds()
             .graphicsLayer { scaleX = 1.3f; scaleY = 1.3f }
             .background(baseColor)
-            .blur(blurRadius),
+            .then(if (`in`.melo.ui.glass.LITE_MODE) Modifier else Modifier.blur(blurRadius)),
     ) {
         val drift = phase.value
         animated.forEachIndexed { index, color ->

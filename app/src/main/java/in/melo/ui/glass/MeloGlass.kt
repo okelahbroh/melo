@@ -115,8 +115,15 @@ val LocalAppBackdrop = compositionLocalOf<LayerBackdrop?> { null }
  */
 val LocalPopupBackdrop = compositionLocalOf<LayerBackdrop?> { null }
 
+/**
+ * Lite build for entry-level phones (a Realme C35 class GPU): the interface is always Solid, with
+ * no glass, blur, lyric glow, drifting backdrop or full-size cover downloads. Set to false to
+ * bring the original look back.
+ */
+const val LITE_MODE = true
+
 /** Blur needs RenderEffect (Android 12). Below that every style draws as Solid. */
-fun isGlassSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+fun isGlassSupported(): Boolean = !LITE_MODE && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
 /**
  * True when the bars float as Glass or Frost over the pages. Pages then drop the dark fade they

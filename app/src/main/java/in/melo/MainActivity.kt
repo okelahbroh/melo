@@ -155,7 +155,8 @@ class MainActivity : ComponentActivity() {
                     `in`.melo.presentation.components.LocalSourceBadges provides settings.showSourceBadges,
                     `in`.melo.presentation.components.LocalTrackSwipe provides swipe,
                     `in`.melo.ui.glass.LocalMeloSurface provides `in`.melo.ui.glass.MeloSurfaceOptions(
-                        style = `in`.melo.ui.glass.MeloSurfaceStyle.of(settings.surfaceStyle),
+                        style = if (`in`.melo.ui.glass.LITE_MODE) `in`.melo.ui.glass.MeloSurfaceStyle.SOLID
+                        else `in`.melo.ui.glass.MeloSurfaceStyle.of(settings.surfaceStyle),
                         transparency = settings.glassTransparency,
                         blur = settings.glassBlur,
                         saturation = settings.glassSaturation,

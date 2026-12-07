@@ -148,7 +148,7 @@ fun MeloTheme(
         navigationColor = finalColorScheme.background
     )
 
-    val reducedMotion = `in`.melo.presentation.utils.observeReducedMotion()
+    val reducedMotion = `in`.melo.ui.glass.LITE_MODE || `in`.melo.presentation.utils.observeReducedMotion()
     CompositionLocalProvider(
         LocalMeloDarkTheme provides darkTheme,
         `in`.melo.presentation.utils.LocalReducedMotion provides reducedMotion
